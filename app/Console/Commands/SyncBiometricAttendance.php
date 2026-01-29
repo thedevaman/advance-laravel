@@ -27,7 +27,7 @@ class SyncBiometricAttendance extends Command
     public function handle()
     {
         DB::Table('roles')->insert([
-            'name' => 'Super Admin',
+            'name' => 'Teacher',
             'guard_name' => 'web',
         ]);
 

@@ -10,6 +10,8 @@ Artisan::command('inspire', function () {
 
 
 
-Schedule::command('attendance:sync-biometric')      
-    ->everyFiveMinutes()
+Schedule::command('app:sync-biometric-attendance')      
+    ->everyMinute()
+     ->before(fn () => logger('Scheduler triggered'))
+    ->after(fn () => logger('Scheduler finished'))
     ->withoutOverlapping();
